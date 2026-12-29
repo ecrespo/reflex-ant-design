@@ -34,10 +34,10 @@ from reflex.vars import Var
 # Reflex >= 0.7. Apps still on React 18 can pin ``antd@^5.0.0`` instead -- the
 # component API used by these wrappers is compatible across v5 and v6.
 # See docs/guides/compatibility.md.
-ANTD_VERSION = "antd@^6.0.0"
+ANTD_VERSION = "antd@^6.7.5"
 
 # Companion icon package, used by :mod:`reflex_ant_design.general` (Icon).
-ANTD_ICONS_VERSION = "@ant-design/icons@^6.0.0"
+ANTD_ICONS_VERSION = "@ant-design/icons@^6.3.4"
 
 # ---------------------------------------------------------------------------
 # Shared literal types reused across many components.
@@ -117,7 +117,7 @@ class App(AntdProvider):
     tag = "App"
 
     # Apply the global reset styles to the wrapped DOM subtree.
-    component: Var[str]
+    component: Var[rx.Component]
 
 
 config_provider = ConfigProvider.create

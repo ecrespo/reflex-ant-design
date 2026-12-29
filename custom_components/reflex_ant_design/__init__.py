@@ -147,7 +147,12 @@ from .navigation import (
     tabs,
 )
 
-__version__ = "0.1.0"
+try:
+    from importlib.metadata import version as _pkg_version
+
+    __version__ = _pkg_version("reflex-ant-design")
+except Exception:  # pragma: no cover - package metadata unavailable
+    __version__ = "0.3.0"
 
 __all__ = [
     "antd",

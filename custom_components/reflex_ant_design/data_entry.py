@@ -491,6 +491,12 @@ class Upload(AntdComponent):
 
     For server-side handling you usually point ``action`` at an endpoint; in a
     Reflex app you can also drive uploads through Reflex's own upload events.
+
+    .. warning::
+        ``action`` is the URL the browser POSTs files to. It must be an HTTPS
+        endpoint that you control; pointing it at an untrusted URL leaks the
+        uploaded files (data exfiltration), and accepting user-supplied
+        endpoints without validation can enable injection/XSS attacks.
     """
 
     tag = "Upload"
