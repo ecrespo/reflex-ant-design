@@ -44,7 +44,7 @@ the mapping obvious and contributions localized.
 
 ```python
 class AntdComponent(rx.Component):
-    library = "antd@^6.0.0"          # pinned once, inherited everywhere
+    library = "antd@^6.7.5"          # pinned once, inherited everywhere
     def _get_custom_code(self) -> str:
         return 'import "antd/dist/reset.css";'
 ```

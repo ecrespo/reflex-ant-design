@@ -254,6 +254,4 @@ custom_components/reflex_ant_design/*.pyi
 # Ruff cache
 .ruff_cache/
 
-# uv
-uv.lock
-
+.umbral/
