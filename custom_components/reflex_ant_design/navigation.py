@@ -224,7 +224,7 @@ class Tabs(AntdComponent):
     destroy_on_hidden: Var[bool]
 
     on_change: rx.EventHandler[lambda active_key: [active_key]]
-    on_tab_click: rx.EventHandler[lambda key, event: [key]]
+    on_tab_click: rx.EventHandler[lambda key: [key]]
     on_edit: rx.EventHandler[lambda target_key, action: [target_key, action]]
 
 
