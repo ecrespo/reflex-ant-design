@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reflex-ant-design"
-version = "0.2.0"
+version = "0.3.0"
 description = "Ant Design (antd) React components wrapped as Reflex components."
 readme = "README.md"
 license = { text = "MIT" }
@@ -31,7 +31,7 @@ classifiers = [
     "Topic :: Software Development :: User Interfaces",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-dependencies = ["reflex>=0.10.0"]
+dependencies = ["reflex>=0.12.1"]
 
 [project.urls]
 Homepage = "https://github.com/ecrespo/reflex-ant-design"
