@@ -4,7 +4,53 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] - 2026-02-14
+## [0.3.1] - 2026-12-29
+
+### Added
+
+- `Select.on_open_change` event handler for Ant Design v6 compatibility
+  (`on_dropdown_visible_change` kept as deprecated alias for v5).
+- `rel` prop on `Button`, `FloatButton`, and `Typography.Link`.
+- CI Dependabot configuration and automated PyPI release workflow using Trusted
+  Publishing (OIDC).
+
+### Changed
+
+- CI workflow hardened with explicit `permissions: { contents: read }`,
+  SHA-pinned Node 24-compatible GitHub Actions, `uv sync --frozen`,
+  `ruff format --check`, `twine check`, wheel smoke tests, `pip-audit`, and
+  Python 3.14 in the test matrix.
+- Upgraded locked dependencies (`python-multipart>=0.0.37` for CVE-2026-154999,
+  `urllib3>=2.8.1`, `docutils>=0.23.1` for CVE-2026-144963 / CVE-2026-144966)
+  and raised build-system minimum to `setuptools>=84.1.0`.
+- Synchronized `README.md`, `docs/guides/compatibility.md`, and SDD technical
+  design docs with `0.3.x` / `Reflex >= 0.12.1` / `antd@^6.7.5`.
+- Narrowed metadata fallback exception in `__init__.py` to
+  `PackageNotFoundError`.
+
+### Fixed
+
+- `SearchInput.on_search` now forwards the search string directly instead of
+  reading `e.target.value` on a string.
+- `App.component` prop type corrected to `Var[str | bool]` (HTML tag name or
+  `False`).
+- `Menu.on_select`, `Menu.on_deselect`, and `Menu.on_click` now project
+  JSON-serializable fields (`key`, `keyPath`, `selectedKeys`), stripping
+  circular `domEvent` / React `item` references.
+- `ColorPicker.on_change_complete` now extracts hex strings via
+  `toHexString()`.
+- `Calendar` events now emit clean ISO-8601 strings via `toISOString()` instead
+  of `JSON.stringify()`.
+
+### Security
+
+- Validated `icon(name)` against a strict PascalCase identifier regex
+  (`^[A-Z][A-Za-z0-9]*$`) to prevent JS/JSX/import injection and unbounded
+  dynamic class cache growth.
+- Rejected dangerous literal URI schemes (`javascript:`, `data:`, `vbscript:`)
+  on `Upload.action` and documented `with_credentials` cookie-leakage risks.
+
+## [0.3.0] - 2026-12-29
 
 ### Added
 
@@ -75,6 +121,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Spec-Driven Design documentation under `docs/sdd` and usage/compatibility
   guides under `docs/guides`.
 
+[0.3.1]: https://github.com/ecrespo/reflex-ant-design/releases/tag/v0.3.1
 [0.3.0]: https://github.com/ecrespo/reflex-ant-design/releases/tag/v0.3.0
 [0.2.0]: https://github.com/ecrespo/reflex-ant-design/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ecrespo/reflex-ant-design/releases/tag/v0.1.0

@@ -4,6 +4,8 @@
 
 | reflex-ant-design | Reflex | antd (npm) | React | Python |
 | --- | --- | --- | --- | --- |
+| 0.3.x | ≥ 0.12.1 | `antd@^6.7.5` (default) | 19 | ≥ 3.11 |
+| 0.3.x (React 18 apps) | ≥ 0.12.1 | pin `antd@^5` | 18 | ≥ 3.11 |
 | 0.2.x | ≥ 0.10 | `antd@^6` (default) | 19 | ≥ 3.11 |
 | 0.2.x (React 18 apps) | ≥ 0.10 | pin `antd@^5` | 18 | ≥ 3.11 |
 | 0.1.x | ≥ 0.7 | `antd@^6` (default) | 19 | ≥ 3.10 |
@@ -12,8 +14,8 @@
 The pinned npm version lives in `custom_components/reflex_ant_design/base.py`:
 
 ```python
-ANTD_VERSION = "antd@^6.0.0"
-ANTD_ICONS_VERSION = "@ant-design/icons@^6.0.0"
+ANTD_VERSION = "antd@^6.7.5"
+ANTD_ICONS_VERSION = "@ant-design/icons@^6.3.4"
 ```
 
 ## antd v5 vs v6

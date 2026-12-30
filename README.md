@@ -8,7 +8,7 @@ components (Button, Table, Form, DatePicker, Modal, and ~90 more) as Reflex
 components you can drive entirely from Python state, with theming through
 `ConfigProvider`.
 
-> Status: **0.1.0 — alpha.** The API surface is broad and may still change.
+> Status: **0.3.1 — alpha.** The API surface is broad and may still change.
 
 ## Installation
 
@@ -138,9 +138,9 @@ antd.config_provider(
 | --- | --- |
 | **General** | Button, FloatButton (+ Group, BackTop), Typography (Title/Text/Paragraph/Link), `icon()` |
 | **Layout** | Divider, Flex, Row/Col, Layout (Header/Sider/Content/Footer), Space (+ Compact), Splitter |
-| **Navigation** | Anchor, Breadcrumb, Dropdown (+ Button), Menu, Pagination, Steps, Tabs |
+| **Navigation** | Affix, Anchor, Breadcrumb, Dropdown (+ Button), Menu, Pagination, Steps, Tabs |
 | **Data Entry** | Input (+ TextArea/Search/Password/OTP), InputNumber, Checkbox, Radio, Select, Switch, Slider, Rate, DatePicker, RangePicker, TimePicker, AutoComplete, Cascader, TreeSelect, Mentions, ColorPicker, Transfer, Upload, Form |
-| **Data Display** | Avatar, Badge, Card, Carousel, Collapse, Descriptions, Empty, Image, List, Popover, Tooltip, QRCode, Segmented, Statistic, Table, Tag, Timeline, Tour, Tree |
+| **Data Display** | Avatar, Badge, Calendar, Card, Carousel, Collapse, Descriptions, Empty, Image, List, Popover, Tooltip, QRCode, Segmented, Statistic, Table, Tag, Timeline, Tour, Tree |
 | **Feedback** | Alert, Drawer, Modal, Popconfirm, Progress, Result, Skeleton, Spin, Watermark |
 | **Config** | ConfigProvider, App |
 
@@ -166,9 +166,10 @@ cd reflex_ant_design_demo && uv run reflex run
 
 ## Compatibility
 
-- Reflex `>= 0.7`
-- `antd@^6` (works with React 19 shipped by Reflex 0.7+). Pin `antd@^5` for apps
-  on React 18 — see the compatibility guide.
+- Python `>= 3.11`
+- Reflex `>= 0.12.1`
+- `antd@^6.7.5` and `@ant-design/icons@^6.3.4` (works with React 19 shipped by
+  Reflex). Pin `antd@^5` for apps on React 18 — see the compatibility guide.
 
 ## Contributing
 
