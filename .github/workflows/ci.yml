@@ -58,7 +58,9 @@ jobs:
         run: uv sync --frozen --extra dev
 
       - name: Audit Python dependencies
-        run: uv run --no-sync pip-audit --strict --desc on
+        run: |
+          uv export --frozen --extra dev --no-emit-project -o /tmp/requirements-audit.txt
+          uv run --no-sync pip-audit -r /tmp/requirements-audit.txt --no-deps --require-hashes --strict --desc on
 
   build:
     runs-on: ubuntu-latest
