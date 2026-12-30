@@ -153,7 +153,7 @@ try:
 
     __version__ = _pkg_version("reflex-ant-design")
 except PackageNotFoundError:  # pragma: no cover - package metadata unavailable
-    __version__ = "0.3.1"
+    __version__ = "0.3.2"
 
 __all__ = [
     "antd",
