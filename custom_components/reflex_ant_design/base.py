@@ -116,8 +116,10 @@ class App(AntdProvider):
 
     tag = "App"
 
-    # Apply the global reset styles to the wrapped DOM subtree.
-    component: Var[rx.Component]
+    # Wrapper HTML tag name (e.g. "div", "section") or ``False`` to render no
+    # wrapper DOM element (note: in antd v6 ``component=False`` disables
+    # App-level CSS variable scoping).
+    component: Var[str | bool]
 
 
 config_provider = ConfigProvider.create

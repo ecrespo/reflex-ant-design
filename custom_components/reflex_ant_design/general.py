@@ -5,6 +5,7 @@ These are the building blocks of any Ant Design UI -- actions and text.
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 import reflex as rx
@@ -53,11 +54,15 @@ class Button(AntdComponent):
     # Disable the button.
     disabled: Var[bool]
 
-    # Render as an ``<a>`` with this href.
+    # Render as an ``<a>`` with this href. Validate untrusted URLs (avoid
+    # ``javascript:`` / ``data:`` schemes).
     href: Var[str]
 
-    # Anchor target when ``href`` is set.
+    # Anchor target when ``href`` is set (pair ``"_blank"`` with ``rel="noopener noreferrer"``).
     target: Var[str]
+
+    # Anchor relationship attribute when ``href`` is set.
+    rel: Var[str]
 
     # Native button type when used inside a form.
     html_type: Var[ButtonHTMLType]
@@ -97,9 +102,10 @@ class FloatButton(AntdComponent):
     # An icon component.
     icon: Var[rx.Component]
 
-    # Render as a link.
+    # Render as a link. Validate untrusted URLs and set ``rel`` with ``target="_blank"``.
     href: Var[str]
     target: Var[str]
+    rel: Var[str]
 
     # Attach a badge (dict, e.g. {"count": 5, "dot": True}).
     badge: Var[dict]
@@ -129,7 +135,8 @@ class BackTop(AntdComponent):
     # Pixels scrolled before the button appears.
     visibility_height: Var[int]
 
-    # Scroll target selector.
+    # Scroll container callback (in antd this expects a JS function ``() => HTMLElement``;
+    # prefer leaving unset for ``window`` unless passing a JS function expression).
     target: Var[str]
 
     on_click: rx.EventHandler[rx.event.no_args_event_spec]
@@ -194,6 +201,7 @@ class TypographyLink(_Typography):
 
     href: Var[str]
     target: Var[str]
+    rel: Var[str]
 
 
 # ---------------------------------------------------------------------------
@@ -218,6 +226,11 @@ class _AntdIcon(AntdComponent):
 # Cache generated icon classes so the same icon name reuses one class.
 _ICON_CLASSES: dict[str, type[_AntdIcon]] = {}
 
+# Strict allowlist pattern for PascalCase exports from ``@ant-design/icons``
+# (e.g. ``HomeOutlined``, ``SearchOutlined``, ``CheckCircleTwoTone``).
+# Prevents JS/JSX/import injection and unbounded dynamic class creation.
+_ICON_NAME_RE = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+
 
 def icon(name: str, **props) -> rx.Component:
     """Create an Ant Design icon by its export name.
@@ -230,13 +243,21 @@ def icon(name: str, **props) -> rx.Component:
         icon("HeartFilled", style={"color": "red", "fontSize": "20px"})
 
     Args:
-        name: The exact export name from ``@ant-design/icons``.
+        name: The exact PascalCase export name from ``@ant-design/icons``.
         **props: Props forwarded to the icon (``style``, ``spin``, ``rotate``,
             ``on_click`` ...).
 
     Returns:
         A Reflex component rendering the requested icon.
+
+    Raises:
+        ValueError: If ``name`` is not a valid PascalCase identifier.
     """
+    if not isinstance(name, str) or not _ICON_NAME_RE.fullmatch(name):
+        raise ValueError(
+            f"Invalid Ant Design icon name {name!r}: expected a PascalCase identifier "
+            "(matching ^[A-Z][A-Za-z0-9]*$)."
+        )
     cls = _ICON_CLASSES.get(name)
     if cls is None:
         cls = type(

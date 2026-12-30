@@ -18,6 +18,31 @@ from reflex.vars import Var
 from .base import AntdComponent, Size
 
 
+def _on_menu_select(info):
+    """Project JSON-serializable selection fields, stripping circular domEvent/item."""
+    return [
+        rx.Var.create(
+            {
+                "key": info.key,
+                "keyPath": info.keyPath,
+                "selectedKeys": info.selectedKeys,
+            }
+        )
+    ]
+
+
+def _on_menu_click(info):
+    """Project JSON-serializable click fields, stripping circular domEvent/item."""
+    return [
+        rx.Var.create(
+            {
+                "key": info.key,
+                "keyPath": info.keyPath,
+            }
+        )
+    ]
+
+
 # ---------------------------------------------------------------------------
 # Affix
 # ---------------------------------------------------------------------------
@@ -141,10 +166,10 @@ class Menu(AntdComponent):
     inline_collapsed: Var[bool]
     inline_indent: Var[int]
 
-    on_select: rx.EventHandler[lambda info: [info]]
-    on_deselect: rx.EventHandler[lambda info: [info]]
+    on_select: rx.EventHandler[_on_menu_select]
+    on_deselect: rx.EventHandler[_on_menu_select]
     on_open_change: rx.EventHandler[lambda open_keys: [open_keys]]
-    on_click: rx.EventHandler[lambda info: [info]]
+    on_click: rx.EventHandler[_on_menu_click]
 
 
 # ---------------------------------------------------------------------------

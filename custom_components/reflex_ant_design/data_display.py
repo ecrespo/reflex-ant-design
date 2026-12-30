@@ -15,6 +15,26 @@ from reflex.vars import Var
 from .base import AntdComponent, Placement, Size
 
 
+def _dayjs_to_iso(date):
+    """Convert a dayjs instance to a plain ISO-8601 string in JS."""
+    return rx.Var(_js_expr=f"({date}?.toISOString ? {date}.toISOString() : String({date}))")
+
+
+def _on_calendar_change(date):
+    """Emit the selected dayjs date as a plain ISO-8601 string."""
+    return [_dayjs_to_iso(date)]
+
+
+def _on_calendar_select(date, info):
+    """Emit the selected dayjs date as a plain ISO-8601 string."""
+    return [_dayjs_to_iso(date)]
+
+
+def _on_calendar_panel_change(date, mode):
+    """Emit the panel dayjs date as an ISO-8601 string together with the mode."""
+    return [_dayjs_to_iso(date), mode]
+
+
 # ---------------------------------------------------------------------------
 # Avatar
 # ---------------------------------------------------------------------------
@@ -102,9 +122,9 @@ class Calendar(AntdComponent):
     # Panel display mode.
     mode: Var[Literal["month", "year"]]
 
-    on_change: rx.EventHandler[lambda date: [date.to_string()]]
-    on_select: rx.EventHandler[lambda date, info: [date.to_string()]]
-    on_panel_change: rx.EventHandler[lambda date, mode: [date.to_string(), mode]]
+    on_change: rx.EventHandler[_on_calendar_change]
+    on_select: rx.EventHandler[_on_calendar_select]
+    on_panel_change: rx.EventHandler[_on_calendar_panel_change]
 
 
 # ---------------------------------------------------------------------------
