@@ -69,9 +69,7 @@ class Row(AntdComponent):
     tag = "Row"
 
     # Horizontal arrangement of columns.
-    justify: Var[
-        Literal["start", "end", "center", "space-around", "space-between", "space-evenly"]
-    ]
+    justify: Var[Literal["start", "end", "center", "space-around", "space-between", "space-evenly"]]
 
     # Vertical alignment of columns.
     align: Var[Literal["top", "middle", "bottom", "stretch"]]

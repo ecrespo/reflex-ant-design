@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=78.1.1"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "reflex-ant-design"
-version = "0.3.0"
+version = "0.3.1"
 description = "Ant Design (antd) React components wrapped as Reflex components."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Ernesto Crespo", email = "ecrespo@gmail.com" }]
 keywords = [
@@ -27,7 +28,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: User Interfaces",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
@@ -46,6 +47,7 @@ dev = [
     "build>=1.0",
     "twine>=5.0",
     "trove-classifiers>=2024.1.1",
+    "pip-audit>=2.7",
 ]
 
 [tool.setuptools.packages.find]
@@ -63,14 +65,14 @@ target-version = "py311"
 extend-exclude = ["*.pyi"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W", "D"]
-ignore = ["D203", "D213"]
+select = ["E", "F", "I", "W", "D", "B", "BLE", "S", "UP", "RUF"]
+ignore = ["D203", "D213", "RUF022"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104", "S101"]
 
 [tool.pytest.ini_options]
 pythonpath = ["custom_components"]

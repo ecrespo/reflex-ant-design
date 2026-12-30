@@ -15,17 +15,36 @@ from reflex.vars import Var
 
 from .base import AntdComponent, Size, Variant
 
+
 # ---------------------------------------------------------------------------
 # Reusable event specs
 # ---------------------------------------------------------------------------
-# antd passes a DOM event for text inputs; the value lives on e.target.value.
-_on_input = lambda e: [e.target.value]  # noqa: E731
-# Checkbox / Radio pass a DOM event with e.target.checked.
-_on_checked = lambda e: [e.target.checked]  # noqa: E731
-# Most rich controls (Select, Slider, Switch, Rate...) pass the value directly.
-_on_value = lambda value: [value]  # noqa: E731
-# Date/Time pickers pass (dayjsValue, formattedString); we keep the string.
-_on_date = lambda date, date_string: [date_string]  # noqa: E731
+def _on_input(e):
+    """Extract ``e.target.value`` from a DOM input event."""
+    return [e.target.value]
+
+
+def _on_checked(e):
+    """Extract ``e.target.checked`` from a Checkbox/Radio DOM event."""
+    return [e.target.checked]
+
+
+def _on_value(value):
+    """Forward a direct JSON-serializable value emitted by rich controls."""
+    return [value]
+
+
+def _on_date(date, date_string):
+    """Extract the formatted date string from Ant Design date/time pickers."""
+    return [date_string]
+
+
+def _on_color_complete(value):
+    """Extract a hex string from an Ant Design ``AggregationColor`` instance."""
+    return [rx.Var(_js_expr=f"({value}?.toHexString ? {value}.toHexString() : String({value}))")]
+
+
+_DANGEROUS_URI_SCHEMES = ("javascript:", "data:", "vbscript:")
 
 
 # ---------------------------------------------------------------------------
@@ -77,7 +96,7 @@ class SearchInput(Input):
     enter_button: Var[bool | str]
     loading: Var[bool]
 
-    on_search: rx.EventHandler[_on_input]
+    on_search: rx.EventHandler[_on_value]
 
 
 class PasswordInput(Input):
@@ -227,6 +246,8 @@ class Select(AntdComponent):
     on_select: rx.EventHandler[_on_value]
     on_deselect: rx.EventHandler[_on_value]
     on_clear: rx.EventHandler[rx.event.no_args_event_spec]
+    on_open_change: rx.EventHandler[lambda open: [open]]
+    # Deprecated in antd v6 (replaced by ``on_open_change``); kept for antd v5 compatibility.
     on_dropdown_visible_change: rx.EventHandler[lambda open: [open]]
 
 
@@ -456,7 +477,7 @@ class ColorPicker(AntdComponent):
     mode: Var[str | list[str]]
 
     on_change: rx.EventHandler[lambda value, hex: [hex]]
-    on_change_complete: rx.EventHandler[_on_value]
+    on_change_complete: rx.EventHandler[_on_color_complete]
     on_clear: rx.EventHandler[rx.event.no_args_event_spec]
 
 
@@ -494,9 +515,10 @@ class Upload(AntdComponent):
 
     .. warning::
         ``action`` is the URL the browser POSTs files to. It must be an HTTPS
-        endpoint that you control; pointing it at an untrusted URL leaks the
-        uploaded files (data exfiltration), and accepting user-supplied
-        endpoints without validation can enable injection/XSS attacks.
+        endpoint (or same-origin relative path) that you control; pointing it
+        at an untrusted URL leaks the uploaded files (data exfiltration), and
+        enabling ``with_credentials=True`` against an external origin can leak
+        session cookies/credentials. Never pass unvalidated user-supplied URLs.
     """
 
     tag = "Upload"
@@ -520,6 +542,14 @@ class Upload(AntdComponent):
     on_remove: rx.EventHandler[lambda file: [file]]
     on_preview: rx.EventHandler[lambda file: [file]]
     on_drop: rx.EventHandler[rx.event.no_args_event_spec]
+
+    @classmethod
+    def create(cls, *children, **props) -> rx.Component:
+        """Create an ``Upload`` component, rejecting dangerous literal ``action`` URI schemes."""
+        action = props.get("action")
+        if isinstance(action, str) and action.strip().lower().startswith(_DANGEROUS_URI_SCHEMES):
+            raise ValueError(f"Unsafe Upload.action URI scheme: {action!r}")
+        return super().create(*children, **props)
 
 
 class UploadDragger(Upload):

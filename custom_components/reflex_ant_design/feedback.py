@@ -144,9 +144,7 @@ class Result(AntdComponent):
 
     tag = "Result"
 
-    status: Var[
-        Literal["success", "error", "info", "warning", "404", "403", "500"]
-    ]
+    status: Var[Literal["success", "error", "info", "warning", "404", "403", "500"]]
     title: Var[str | rx.Component]
     sub_title: Var[str | rx.Component]
     icon: Var[rx.Component]
