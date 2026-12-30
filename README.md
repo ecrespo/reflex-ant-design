@@ -8,7 +8,7 @@ components (Button, Table, Form, DatePicker, Modal, and ~90 more) as Reflex
 components you can drive entirely from Python state, with theming through
 `ConfigProvider`.
 
-> Status: **0.3.1 — alpha.** The API surface is broad and may still change.
+> Status: **0.3.2 — beta.** The API surface is broad and largely stable across Ant Design v6; minor refinements may still occur before 1.0.
 
 ## Installation
 
