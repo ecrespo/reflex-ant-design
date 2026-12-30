@@ -22,10 +22,12 @@ install:
 dev: install
 
 lint:
-	uv run ruff check custom_components tests
+	uv run ruff check custom_components tests reflex_ant_design_demo
+	uv run ruff format --check custom_components tests reflex_ant_design_demo
 
 format:
-	uv run ruff check --fix custom_components tests
+	uv run ruff check --fix custom_components tests reflex_ant_design_demo
+	uv run ruff format custom_components tests reflex_ant_design_demo
 
 test:
 	uv run pytest -q
@@ -36,6 +38,7 @@ demo:
 build:  # Reflex 0.10 removed `reflex component build`
 	uv run python -m reflex_base.utils.pyi_generator custom_components/reflex_ant_design
 	uv build
+	uv run twine check dist/*
 
 publish: build
 	uv publish
